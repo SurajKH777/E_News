@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-News | India's Most Trusted Digital Newspaper</title>
+  <meta name="description" content="E-News brings you the latest breaking news, in-depth analysis, and live updates on India, World, Technology, Sports, and Business. Your premium digital news destination." />
+  <meta name="keywords" content="India news, breaking news, tech news, sports news, world news, E-News" />
+  <meta name="author" content="E-News Editorial Team" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="E-News | India's Most Trusted Digital Newspaper" />
+  <meta property="og:description" content="Breaking news, analysis, and live updates on India, World, Tech, and Sports." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&q=80" />
+
+  <!-- Favicon (emoji-based inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📰</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- TOP BAR                                      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="top-bar" role="banner">
+    <div class="top-bar-inner">
+      <div class="top-bar-date">
+        <span class="top-bar-edition">India Edition</span>
+        <span id="current-date">Friday, 27 March 2026</span>
+      </div>
+      <div class="top-bar-links">
+        <a href="#" aria-label="E-Paper">E-Paper</a>
+        <a href="#" aria-label="Subscribe">Subscribe</a>
+        <a href="#" aria-label="About Us">About Us</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- NAVIGATION                                   -->
+  <!-- ═══════════════════════════════════════════ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-inner">
+      <!-- Logo -->
+      <a class="nav-logo" href="#" aria-label="E-News Home">
+        <div class="logo-icon" aria-hidden="true">E</div>
+        <span class="logo-text">E<span>-</span>News</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="nav-links" role="menubar">
+        <button class="nav-link active" data-cat="All" role="menuitem" aria-current="page">Home</button>
+        <button class="nav-link" data-cat="India" role="menuitem">India</button>
+        <button class="nav-link" data-cat="World" role="menuitem">World</button>
+        <button class="nav-link" data-cat="Tech" role="menuitem">Technology</button>
+        <button class="nav-link" data-cat="Sports" role="menuitem">Sports</button>
+      </div>
+
+      <!-- Actions -->
+      <div class="nav-actions">
+        <!-- Search -->
+        <div class="search-wrapper">
+          <button class="search-toggle" id="search-toggle" aria-label="Toggle search" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+          <div class="search-box" id="search-box" role="search" aria-label="Search articles">
+            <div class="search-input-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="search" id="search-input" placeholder="Search articles, topics…" autocomplete="off" aria-label="Search articles" />
+            </div>
+            <div class="search-results" id="search-results" role="listbox" aria-label="Search results"></div>
+          </div>
+        </div>
+
+        <!-- Dark Mode Toggle -->
+        <button class="dark-toggle" id="dark-toggle" aria-label="Toggle dark mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <!-- Subscribe CTA -->
+        <button class="btn-subscribe" onclick="showToast('📬 Subscription feature coming soon!')">Subscribe</button>
+
+        <!-- Hamburger (Mobile) -->
+        <button class="nav-hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- BREAKING NEWS TICKER                         -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="ticker-bar" role="marquee" aria-label="Breaking news ticker" aria-live="polite">
+    <div class="ticker-label">
+      <span class="pulse" aria-hidden="true"></span>
+      Breaking
+    </div>
+    <div class="ticker-scroll">
+      <div class="ticker-track" id="ticker-track" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- MAIN CONTENT                                 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- Featured Hero -->
+    <section class="featured-section main-container" id="featured-section" aria-label="Featured article"></section>
+
+    <!-- Filter & Articles -->
+    <div class="main-container">
+
+      <!-- Category Filter Bar -->
+      <div class="filter-section" id="filter-section">
+        <div class="filter-bar" role="group" aria-label="Filter by category">
+          <span class="filter-label">Filter:</span>
+          <button class="filter-btn active" data-cat="All" aria-pressed="true">All Stories</button>
+          <button class="filter-btn" data-cat="Tech" aria-pressed="false">
+            <span aria-hidden="true">💻</span> Technology
+          </button>
+          <button class="filter-btn" data-cat="Sports" aria-pressed="false">
+            <span aria-hidden="true">🏆</span> Sports
+          </button>
+          <button class="filter-btn" data-cat="India" aria-pressed="false">
+            <span aria-hidden="true">🇮🇳</span> India
+          </button>
+          <button class="filter-btn" data-cat="World" aria-pressed="false">
+            <span aria-hidden="true">🌍</span> World
+          </button>
+          <span class="articles-count" id="articles-count" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <!-- Two-Column Layout -->
+      <div class="content-layout">
+        <!-- Main Article Grid -->
+        <section id="news-section" aria-label="News articles">
+          <div class="section-header">
+            <h2 class="section-title">Latest News</h2>
+            <div class="section-line"></div>
+            <span class="section-link">View all →</span>
+          </div>
+          <div class="news-grid" id="news-grid" role="list" aria-label="News articles list">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Sidebar">
+          <!-- Trending Widget -->
+          <div class="sidebar-widget">
+            <div class="widget-header">🔥 Trending Now</div>
+            <div class="trending-list" id="trending-list" role="list"></div>
+          </div>
+
+          <!-- Newsletter Widget -->
+          <div class="sidebar-widget newsletter-widget">
+            <h3>Stay Informed</h3>
+            <p>Get the top stories delivered to your inbox every morning. No spam, ever.</p>
+            <input type="email" class="newsletter-input" id="newsletter-input" placeholder="Your email address" aria-label="Email address for newsletter" />
+            <button class="newsletter-btn" id="newsletter-btn">Subscribe Free →</button>
+          </div>
+
+          <!-- Tags Widget -->
+          <div class="sidebar-widget">
+            <div class="widget-header">🏷 Popular Topics</div>
+            <div class="tags-cloud" id="tags-cloud"></div>
+          </div>
+        </aside>
+      </div>
+
+    </div><!-- /.main-container -->
+  </main>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- FOOTER                                       -->
+  <!-- ═══════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo" aria-label="Site footer">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon" aria-hidden="true">E</div>
+          <span class="footer-logo-text">E<span>-</span>News</span>
+        </div>
+        <p class="footer-desc">
+          India's most trusted digital newspaper, delivering accurate, timely, and impactful journalism since 2020. Your window to the world.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://twitter.com" target="_blank" rel="noopener" class="social-btn" aria-label="Twitter">𝕏</a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">f</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">◎</a>
+          <a href="https://youtube.com" target="_blank" rel="noopener" class="social-btn" aria-label="YouTube">▶</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+
+      <!-- Sections -->
+      <nav class="footer-col" aria-label="News sections">
+        <h4>Sections</h4>
+        <ul>
+          <li><a href="#" onclick="state.activeCategory='India';updateFilterUI();renderArticles()">India</a></li>
+          <li><a href="#" onclick="state.activeCategory='World';updateFilterUI();renderArticles()">World</a></li>
+          <li><a href="#" onclick="state.activeCategory='Tech';updateFilterUI();renderArticles()">Technology</a></li>
+          <li><a href="#" onclick="state.activeCategory='Sports';updateFilterUI();renderArticles()">Sports</a></li>
+        </ul>
+      </nav>
+
+      <!-- Company -->
+      <nav class="footer-col" aria-label="Company links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Advertise</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Support -->
+      <nav class="footer-col" aria-label="Support links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 E-News. All rights reserved. Made with ❤️ in India.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- ARTICLE MODAL                                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-label="Article detail">
+    <div class="modal">
+      <div class="modal-header-wrap">
+        <img class="modal-img" src="" alt="" loading="lazy" />
+        <button class="modal-close" id="modal-close" aria-label="Close article">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <span class="modal-category" data-cat=""></span>
+        <h2 class="modal-title"></h2>
+        <div class="modal-meta" aria-label="Article metadata"></div>
+        <div class="modal-divider"></div>
+        <div class="modal-content" role="article"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- MOBILE NAV DRAWER                            -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-backdrop"></div>
+    <nav class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <div class="mobile-nav-header">
+        <div class="nav-logo">
+          <div class="logo-icon" aria-hidden="true">E</div>
+          <span class="logo-text">E<span>-</span>News</span>
+        </div>
+      </div>
+      <a class="mobile-nav-link active" data-cat="All">🏠 Home</a>
+      <a class="mobile-nav-link" data-cat="India">🇮🇳 India</a>
+      <a class="mobile-nav-link" data-cat="World">🌍 World</a>
+      <a class="mobile-nav-link" data-cat="Tech">💻 Technology</a>
+      <a class="mobile-nav-link" data-cat="Sports">🏆 Sports</a>
+    </nav>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCROLL TO TOP                                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <button class="scroll-top-btn" id="scroll-top" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- TOAST CONTAINER                              -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCRIPTS                                      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <script src="js/app.js"></script>
+</body>
+</html>
